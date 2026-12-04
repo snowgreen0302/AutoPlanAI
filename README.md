@@ -27,9 +27,9 @@
 ### 2. 온디바이스 AI 추론 (KoELECTRA 3-Head)
 * Google Colab에서 학습한 KoELECTRA 기반 3-Head 멀티태스크 모델을 PyTorch Mobile(`.ptl`)로 변환해 앱 내부에 탑재했습니다.
 * 하나의 메시지가 들어오면 아래 3가지를 동시에 분석합니다.
-  * **의도 분류 (Intent):** 약속 잡기 / 위치 질문(ETA) / 일상 대화 구분
-  * **정보 추출 (Slot NER):** 날짜, 시간, 장소 등 약속 핵심 정보 추출
-  * **말투 판별 (Reply Style):** 상대방과의 관계에 맞는 응답 말투 파악
+  * **의도 분류:** 약속 잡기 / 위치 질문(ETA) / 일상 대화 구분
+  * **정보 추출:** 날짜, 시간, 장소 등 약속 핵심 정보 추출
+  * **말투 판별:** 상대방과의 관계에 맞는 응답 말투 파악
 * 앱 내 **AI 시뮬레이터 탭**에서 원하는 문장을 직접 넣어 추론 결과를 바로 테스트해 볼 수 있습니다.
 
 ### 3. TMAP 대중교통 경로 탐색 & 스마트 역산 알람
@@ -55,7 +55,7 @@
 | :--- | :--- |
 | **Language** | Kotlin |
 | **UI / Layout** | Android XML, Material Design 3, ViewBinding, AppWidget |
-| **On-Device AI** | PyTorch Mobile (`torchscript`), KoELECTRA-small (3-Head Multi-task) |
+| **On-Device AI** | PyTorch Mobile , KoELECTRA-small (3-Head Multi-task) |
 | **AI Training** | Python, PyTorch, HuggingFace Transformers (Google Colab) |
 | **API & Location** | TMAP 대중교통 API, Android `LocationManager` (`FUSED_PROVIDER`) |
 | **System Integration** | `NotificationListenerService`, `AlarmManager`, `CalendarContract` |
@@ -84,31 +84,3 @@ AutoPlanAI/
 ```
 
 ---
-
-## 개발 중 트러블슈팅
-
-* **온디바이스 모델 중복 로드로 인한 OOM(메모리 초과) 크래시**
-  * 초기에는 화면(Fragment)이나 백그라운드 서비스가 열릴 때마다 약 54MB 크기의 `.ptl` 모델을 새로 로드해 앱이 강제 종료되는 문제가 있었습니다.
-  * 이를 해결하기 위해 `AppointmentClassifier`를 앱 전체에서 단 1회만 모델을 로드하는 **싱글톤 패턴**으로 변경하고, 추론 작업을 백그라운드 스레드(`Dispatchers.Default`)로 분리해 안정성을 확보했습니다.
-* **최신 안드로이드 환경에서 실시간 GPS 갱신 지연**
-  * `GPS_PROVIDER`만 우선 조회할 경우 에뮬레이터나 실내 환경에서 이전 캐시 좌표가 계속 반환되는 현상이 있었습니다.
-  * Android 12 이상에서 Google 지도와 동일하게 `FUSED_PROVIDER`를 최우선으로 조회하도록 수정해 실시간 이동에 따른 ETA 정확도를 높였습니다.
-* **메신저 알림 중복 수신 문제**
-  * 카카오톡과 디스코드는 메시지 1건에도 그룹 요약 알림(`FLAG_GROUP_SUMMARY`)이나 상태 갱신 알림이 연속으로 들어오는 경우가 많았습니다.
-  * 요약/진행 중 알림을 필터링하고 15초 슬라이딩 캐시를 적용해 동일 약속이 중복 등록되는 문제를 막았습니다.
-
----
-
-## 실행 방법
-
-1. 이 저장소를 클론하고 Android Studio에서 프로젝트를 엽니다.
-   ```bash
-   git clone https://github.com/snowgreen0302/AutoPlanAI.git
-   ```
-2. `app/src/main/assets/` 폴더 안에 학습된 모델 파일(`auto_plan_v2_mobile.ptl`, `vocab.txt`)이 있는지 확인합니다.
-3. 프로젝트 루트의 `local.properties` 파일 맨 아래에 발급받은 TMAP API 키를 추가합니다. (`local.properties`는 `.gitignore`로 GitHub 업로드에서 제외되어 있습니다.)
-   ```properties
-   TMAP_API_KEY=여기에_발급받은_TMAP_API_키_입력
-   ```
-4. Gradle Sync 후 안드로이드 기기 또는 에뮬레이터에서 실행합니다.
-5. 최초 실행 시 안내되는 필수 권한(위치, 알림 표시, 알림 접근, 기본 캘린더)을 허용하고, 백그라운드 상시 감지를 위해 설정 탭에서 **배터리 최적화 제외**를 활성화합니다.
