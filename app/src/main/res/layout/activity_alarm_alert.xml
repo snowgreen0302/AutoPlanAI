@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark_card"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:id="@+id/tvAlertBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_pill_dark"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:text="AUTO PLAN SMART ALARM"
+        android:textColor="@color/accent_green"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08" />
+
+    <TextView
+        android:id="@+id/tvAlertHeadline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="지금 외출 준비를 시작하세요!"
+        android:textColor="@color/text_on_dark"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvAlertPlanTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="강남역 약속"
+        android:textColor="@color/accent_blue"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvAlertDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_route_box"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:padding="18dp"
+        android:text="목적지 및 대중교통 이동 시간 안내"
+        android:textColor="@color/text_on_dark_muted"
+        android:textSize="14sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSnoozeAlarm"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="@color/bg_dark_surface"
+        android:text="5분 뒤 다시 알림 (스누즈)"
+        android:textColor="@color/text_on_dark"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDismissAlarm"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/accent_red"
+        android:text="알람 끄기"
+        android:textColor="@color/text_on_dark"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

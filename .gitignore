@@ -1,0 +1,24 @@
+# API 키 및 로컬 환경 설정 (절대 GitHub에 업로드되지 않음)
+local.properties
+
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+captures/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+.externalNativeBuild/
+.cxx/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+*.apk
+*.aab
+*.ap_
+*.dex

@@ -1,0 +1,5 @@
+본인이 학습한 아래 두 파일을 이 폴더(app/src/main/assets/)에 복사하세요:
+1. auto_plan_v2_mobile.ptl (또는 auto_plan_model.ptl)
+2. vocab.txt (또는 voca.txt)
+
+PyTorch 2.1.0 Lite 엔진과 TripleTaskAutoPlanModel 출력(Tuple)을 자동 지원합니다.

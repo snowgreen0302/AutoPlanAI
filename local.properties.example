@@ -1,0 +1,3 @@
+# 이 파일을 참고하여 실제 local.properties 파일 맨 아래에 아래 줄을 추가하세요.
+# (local.properties는 .gitignore에 등록되어 GitHub에 올라가지 않습니다.)
+TMAP_API_KEY=여기에_SK_Open_API에서_발급받은_Tmap_appKey를_입력하세요

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="일정 브리핑" />
+    <item
+        android:id="@+id/nav_alarms"
+        android:icon="@drawable/ic_alarm"
+        android:title="알람 관리" />
+    <item
+        android:id="@+id/nav_ai_lab"
+        android:icon="@drawable/ic_ai_spark"
+        android:title="AI 시뮬레이터" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="에이전트 설정" />
+</menu>
