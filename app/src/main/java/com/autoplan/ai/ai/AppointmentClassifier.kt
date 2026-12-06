@@ -395,12 +395,31 @@ class AppointmentClassifier private constructor(private val appContext: Context)
     private fun extractTimeMillis(primaryText: String, fullText: String): Long {
         val src = "$primaryText $fullText"
         val cal = Calendar.getInstance()
+
+        // 1) "12월 8일", "12/8", "8일" 같은 명시적 날짜 우선 파싱
+        val monthDayRegex = Regex("""(\d{1,2})\s*(?:월|/)\s*(\d{1,2})\s*일?""")
+        val dayOnlyRegex = Regex("""(\d{1,2})\s*일""")
+
+        val mdMatch = monthDayRegex.find(src)
+        val dMatch = dayOnlyRegex.find(src)
+
         when {
+            mdMatch != null -> {
+                val month = (mdMatch.groupValues[1].toIntOrNull() ?: (cal.get(Calendar.MONTH) + 1)).coerceIn(1, 12)
+                val day = (mdMatch.groupValues[2].toIntOrNull() ?: cal.get(Calendar.DAY_OF_MONTH)).coerceIn(1, 31)
+                cal.set(Calendar.MONTH, month - 1)
+                cal.set(Calendar.DAY_OF_MONTH, day)
+            }
+            dMatch != null -> {
+                val day = (dMatch.groupValues[1].toIntOrNull() ?: cal.get(Calendar.DAY_OF_MONTH)).coerceIn(1, 31)
+                cal.set(Calendar.DAY_OF_MONTH, day)
+            }
             src.contains("모레") -> cal.add(Calendar.DAY_OF_YEAR, 2)
             src.contains("내일") -> cal.add(Calendar.DAY_OF_YEAR, 1)
             src.contains("담주") || src.contains("다음주") || src.contains("다음 주") -> cal.add(Calendar.DAY_OF_YEAR, 7)
         }
 
+        // 2) 시간 파싱
         val hourRegex = Regex("""(오전|오후|저녁|아침|밤)?\s*(\d{1,2})시\s*(\d{1,2}분|반)?""")
         val match = hourRegex.find(src)
         if (match != null) {
@@ -426,7 +445,8 @@ class AppointmentClassifier private constructor(private val appContext: Context)
             cal.set(Calendar.SECOND, 0)
         }
 
-        if (cal.timeInMillis < System.currentTimeMillis()) {
+        // 명시적 날짜가 없을 때만 과거 시간 보정
+        if (mdMatch == null && dMatch == null && cal.timeInMillis < System.currentTimeMillis()) {
             cal.add(Calendar.DAY_OF_YEAR, 1)
         }
         return cal.timeInMillis
